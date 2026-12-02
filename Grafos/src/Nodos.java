@@ -1,25 +1,36 @@
 import java.util.ArrayList;
 
 public class Nodos {
-    String nombre;
-    int peso;
-    ArrayList<Nodos> adyacentes;
+    private String nombre;
+    private ArrayList<Nodos> adyacentes;
+    private ArrayList<Integer> pesos;
+    private boolean visitado;
 
     public Nodos(String nombre){
         this.nombre = nombre;
-        this.peso = 0;
         this.adyacentes = new ArrayList<>();
+        this.pesos = new ArrayList<>();
+        this.visitado = false;
+    }
+
+    public void setVisitado(boolean estado){
+        this.visitado = estado;
+    }
+
+    public boolean isVisitado(){
+        return visitado;
     }
 
     public void agregarAdyacente(Nodos nodo, int peso){
         adyacentes.add(nodo);
+        pesos.add(peso);
     }
 
     public void display(){
         System.out.print(nombre);
         System.out.println("|Adyacentes: ");
-        for(Nodos n : adyacentes){
-            System.out.println(n.nombre + " : " + peso + " ");
+        for(int i = 0; i < adyacentes.size(); i++){
+            System.out.println(adyacentes.get(i).nombre + " : " + pesos.get(i) + " ");
         }
         System.out.println();
     }
@@ -28,13 +39,19 @@ public class Nodos {
         return nombre;
     }
 
-    public int getPeso(){
-        return peso;
-    }
-
     public ArrayList<Nodos> getAdyacentes(){
         return adyacentes;
     }
 
+    public int getPeso(Nodos nodo){
+        if (adyacentes.contains(nodo))
+            return pesos.get(adyacentes.indexOf(nodo));
+        else
+            return -1;
+    }
 
+    @Override
+    public String toString(){
+        return nombre;
+    }
 }

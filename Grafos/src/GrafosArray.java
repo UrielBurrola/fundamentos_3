@@ -127,7 +127,7 @@ public class GrafosArray {
         int indxInicial = obtenerIndiceVertice(verticeInicial);
         int indxFinal = obtenerIndiceVertice(verticeFinal);
         if(indxInicial == -1 || indxFinal == -1){
-            System.out.println("Uno o ambos vertices no exixten en el grafo " + " con BFS:");
+            System.out.println("Uno o ambos vertices no exixten en el grafo.");
             return;
         }
         System.out.println("Recorrido desde " + verticeInicial + " a " + verticeFinal + " con BFS:");
@@ -213,7 +213,7 @@ public class GrafosArray {
         int verticesDfs = arcosDFS.size();
 
         for(Queue<String> p : pasos){
-            System.out.println("Arcos para " + ((p == arcosBFS) ? "BFS":"DFS") + ":");
+            System.out.println("Arcos para " + ((p == arcosBFS) ? "DFS":"DFS") + ":");
             if (p.isEmpty()){
                 System.out.println("La lista de arcos esta vacia :(");
                 continue;
@@ -232,14 +232,14 @@ public class GrafosArray {
         }
 
         System.out.println("Numero de arcos en DFS: " + arDfs);
-        System.out.println("Numero de arcos en BFS: " + arBfs);
+        System.out.println("Numero de arcos en DFS: " + arBfs);
 
-        System.out.printf("Busqueda mas optima: %s \n", ((arDfs < arBfs) ? "DFS":"BFS"));
+        System.out.printf("Busqueda mas optima: %s \n", ((arDfs < arBfs) ? "DFS":"DFS"));
 
         System.out.println("Peso de arcos en DFS: " + pasosPonderados[0]);
-        System.out.println("Peso de arcos en BFS: " + pasosPonderados[1]);
+        System.out.println("Peso de arcos en DFS: " + pasosPonderados[1]);
 
-        System.out.printf("Busqueda mas optima: %s \n", ((pasosPonderados[0] < pasosPonderados[1]) ? "DFS":"BFS"));
+        System.out.printf("Busqueda mas optima: %s \n", ((pasosPonderados[0] < pasosPonderados[1]) ? "DFS":"DFS"));
 
     }
 
@@ -266,7 +266,7 @@ public class GrafosArray {
                     actual = i;
                 }
                 if(actual == -1){
-                    break;
+                    continue;
                 }
                 if( actual == destino){
                     break;

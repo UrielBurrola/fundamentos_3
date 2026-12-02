@@ -18,8 +18,16 @@ public class Grafos {
         String caminoDijjstra = grafoA.caminoMasCorto("Luna", "Sergio");
         System.out.println(caminoDijjstra);
 
-        System.out.println("\n--- grafosListas ---\n");
+        System.out.println("\n\n\n--- grafosListas ---\n\n\n");
         grafoL.display();
+
+        grafoL.DFS("Luna", "Sergio");
+        grafoL.BFS("Luna", "Sergio");
+        System.out.println();
+
+        caminoDijjstra = grafoL.caminoMasCorto("Luna", "Sergio");
+        System.out.println(caminoDijjstra);
+
     }
 
     public static String cargaArchivo(String ruta) {
